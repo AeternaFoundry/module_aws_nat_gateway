@@ -18,6 +18,10 @@ Optional:
         - allocation_ids (optional)
         - availability_zone (optional)
         - availability_zone_id (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -38,6 +42,11 @@ EOT
       availability_zone    = optional(string)
       availability_zone_id = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }

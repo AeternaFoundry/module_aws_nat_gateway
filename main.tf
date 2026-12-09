@@ -22,5 +22,14 @@ resource "aws_nat_gateway" "nat_gateways" {
       availability_zone_id = availability_zone_address.value.availability_zone_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
